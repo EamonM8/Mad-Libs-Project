@@ -10,7 +10,7 @@ public class LineReader {
     private static int startofStory = 0;
     private static List<String> lines;
 
-    public static void main(String[] args) throws IOException {
+    public LineReader() throws IOException {
         prompts = Files.readString(Path.of("Prompts.txt"));
         lines = new ArrayList<>(prompts.lines().toList());
         ReplaceWords();

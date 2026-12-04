@@ -3,6 +3,8 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.Timer;
+import java.util.TimerTask;
 
 public class Word {
 
@@ -13,7 +15,7 @@ public class Word {
     // Paths.get("words.txt") -- getting the files location
     // readAllLines() -- reads every line from said file
     // dictionary.addAll() -- is dumping all of the words into the dictionary HashSet
-    public static void() throws IOException {
+    public static void loadDictionary() throws IOException {
         dictionary.addAll(Files.readAllLines(Paths.get("words.txt")));
     }
 
@@ -29,6 +31,15 @@ public class Word {
 
     public String toString() {
         return text;
+    }
+    public void runTimer(int time) {
+        Timer timer = new Timer();
+        timer.schedule(new TimerTask() {
+            public void run() {
+                System.out.println("Time's up!");
+                System.exit(0);
+            }
+        }, time * 1000);
     }
 
 
