@@ -1,47 +1,55 @@
-# Mad-Libs-Project
-A fully playable construction of Mad Libs that can be played between two players, with additional features to make it relevant and useful.
+# 1v1 Mad Libs Game
 
-The idea is the game is a Mad-Libs style game between two people, with each mad lib paragraph featuring 7 lines, with one blank "***" each. The game would first print out the first line of a random mad lib paragraph and prompt the user to enter something to fill in the blank. They enter something, and it saves that somewhere to print later. Then the terminal clears and the next person gets the next lines and does the same thing. Seven lines later, all 7 filled in lines of the mad lib paragraph are printed at the end and the project then rolls for another mad lib paragraph. 
+1v1 Mad Libs is a game built into the Java terminal for two people. Players take turns providing words for a randomly selected 7 line story, and they then read their completed Mad Lib together.
 
-Below is an example of two mad lib pragraphs and how they are seperated and formatted.
+## Overview
 
+The game is built for two people sharing a computer. The terminal shows one unfinished line at a time, so the players won't know what the completed story is until they both finish inputting all the words. The game is also simply and easy to replay.
+
+## The Gameplay
+
+1. The game reads stories from `Prompts.txt`.
+2. It randomly chooses one of the stories and displays its first line.
+3. Player 1 enters a word into the one blank space of said line.
+4. The game alternates until all seven lines have been filled.
+5. The game takes the full story, fills in the blanks, and prints it for the players.
+6. The game then asks if the players want to play again.
+
+The game stores player answers in a list while keeping the original text file storing the story untouched. Each answer will be matched withthe correct line of the story when it is time for the completed story to be revealed.
+
+## Foremat of the Mad Lib Stories
+
+Each story in `Prompts.txt` must have seven consecutive lines by default. Every line needs one "***" to indicate a blank space. There should be no blank lines inbetween stories, because the game uses the line count to find the stories.
+If you were adding your own stories with less than or more than 7 lines, you would need to change the value of linesPerStory at the top of `Main.java`. 
+    You would also need to edit or remove the default 10 mad lib stories that are built for 7 lines each.
+
+## Files
+
+```text
+Main.java       Runs the game and manages turns.
+Word.java       Loads the dictionary (Words.txt) and checks if the answers are valid.
+Prompts.txt     Contains the Mad Lib stories.
+Words.txt       Contains the dicitonary words, with one word per line.
 ```
-I woke up to a/an *** alarm clock ringing in my ear.
-My *** were floating upside down by the ceiling.
-I *** out the front door without putting on my shoes.
-A giant pigeon chased me *** down the sidewalk.
-I tripped over a runaway *** in the crosswalk.
-"***!" I yelled as my coffee spilled everywhere.
-Luckily, I made it to work on a *** just in time
+## Dictionary Checking
 
-I spilled hot coffee on my boss's *** shirt this morning.
-Then I tried to *** across the room to hide.
-My shoelace caught a *** and I slid into a filing cabinet.
-Dozens of *** papers flew into the air like confetti.
-The office cat stared at me and let out a loud ***.
-My coworker offered me a *** banana to calm my nerves.
-I promised to work from home for the next *** weeks.
+`Word.java` checks for whether a user answer appears in `Words.txt`. It will ignore differences in capitalization. 
+It does not check whether a word fits the sentence grammaticaly, as that is up to the players.
+
+
+## Notable Aspects
+
+- A `HashSet` stores the dictionary words. It prevent duplicates and makes it quick to check wether a word is in the massive `Words.txt` file.
+- Reading the files can fail, so Java uses `IOException` to indicate such.
+- The program trims extra spaces and ignores capitalization when checking user answers.
+
+## How to Run
+
+Open the projects terminal and run:
+
+```bash
+javac Main.java Word.java
+java Main
 ```
-Here is an example of a terminal:
 
-```
-I spilled hot coffee on my boss's *** shirt this morning.
-Enter a word to fill in the blank:
-[user input:] dog
-[terminal cleared]
-Then I tried to *** across the room to hide.
-Enter a word to fill in the blank:
-[user input:] fly
-[and so on for the rest of the 7 lines]
-[here is an example of a final output for one madlib]
-
-I spilled hot coffee on my boss's dog shirt this morning.
-Then I tried to fly across the room to hide.
-My shoelace caught a cat and I slid into a filing cabinet.
-Dozens of weird papers flew into the air like confetti.
-The office cat stared at me and let out a loud ow.
-My coworker offered me a silly banana to calm my nerves.
-I promised to work from home for the next seven weeks.
-
-[And then a new madlib line is pasted for round 2].
-``
+And then the game will begin.
