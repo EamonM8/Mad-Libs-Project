@@ -1,4 +1,4 @@
-# 📝 1v1 Mad Libs Game
+# 📝 1v1 Mad Libs Game (by Joseph and Eamon)
 
 1v1 Mad Libs is a game built into the Java terminal for two people. Players take turns providing words for a randomly selected 7 line story, and they then read their completed Mad Lib together.
 
